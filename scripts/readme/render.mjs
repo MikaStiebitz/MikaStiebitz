@@ -240,6 +240,17 @@ ${text(TEXT, metaY, esc(meta.join("    ")), { size: 13, font: MONO, fill: C.mute
   };
 }
 
+// A sprite sheet played as a loop: the sheet sits in a viewport one frame large and jumps from
+// frame to frame. An animated GIF or WebP would stand still inside an <img> SVG in some browsers;
+// a discrete SMIL animation plays everywhere the rest of the graph does.
+function film(im, x, y, w, h, i) {
+  const { cols, frames, fps, sheetWidth, sheetHeight } = im.sprite;
+  const steps = Array.from({ length: frames }, (_, n) => `${-(n % cols) * im.width} ${-Math.floor(n / cols) * im.height}`);
+  return `<g clip-path="url(#c${i})"><svg x="${f(x)}" y="${y}" width="${f(w)}" height="${h}" viewBox="0 0 ${im.width} ${im.height}" preserveAspectRatio="xMidYMid slice">
+<image href="data:${im.mime};base64,${im.base64}" width="${sheetWidth}" height="${sheetHeight}"><animateTransform attributeName="transform" type="translate" calcMode="discrete" values="${steps.join(";")}" dur="${f(frames / fps)}s" repeatCount="indefinite"/></image>
+</svg></g>`;
+}
+
 // Photos of a project. Holds no live data, so the file only changes when the images do.
 export function shots(p) {
   const color = C[p.color] ?? C.lime;
@@ -272,7 +283,7 @@ ${reveal(
   p.images
     .map((im, i) => {
       const x = TEXT + i * (iw + gap);
-      return `<image href="data:${im.mime};base64,${im.base64}" x="${f(x)}" y="${top}" width="${f(iw)}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i})"/>
+      return `${im.sprite ? film(im, x, top, iw, ih, i) : `<image href="data:${im.mime};base64,${im.base64}" x="${f(x)}" y="${top}" width="${f(iw)}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i})"/>`}
 <rect x="${f(x + 0.5)}" y="${top + 0.5}" width="${f(iw - 1)}" height="${ih - 1}" rx="12" stroke="${color}" stroke-opacity=".4"/>`;
     })
     .join("\n"),

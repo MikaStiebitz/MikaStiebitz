@@ -48,9 +48,15 @@ function jpegSize(buf) {
   throw new Error("not a JPEG with a frame header");
 }
 
-async function loadImage({ file, alt }) {
+// A plain photo, or a sprite sheet (`sprite: { cols, rows, frames, fps }`) that the strip plays as a loop:
+// width and height are then those of one frame.
+async function loadImage({ file, alt, sprite }) {
   const buf = await readFile(join(ROOT, "scripts", "readme", "images", file));
-  return { ...jpegSize(buf), mime: "image/jpeg", base64: buf.toString("base64"), alt };
+  const size = jpegSize(buf);
+  const image = { ...size, mime: "image/jpeg", base64: buf.toString("base64"), alt };
+  if (!sprite) return image;
+  const { cols, rows, frames = cols * rows, fps = 10 } = sprite;
+  return { ...image, width: size.width / cols, height: size.height / rows, sprite: { cols, frames, fps, sheetWidth: size.width, sheetHeight: size.height } };
 }
 
 const publicRepos = data.repos.filter((r) => !r.private && !r.fork && !r.archived);
