@@ -29,8 +29,12 @@
       "note": "branch still open · work in progress",
       "description": "A whiteboard V-plotter that changes its own pen colour: two motors, three pens, driven from a web UI or by an AI over MCP.",
       "images": [
-        { "file": "w-bot-revolver.jpg", "alt": "3D model of the three-pen revolver" },
-        { "file": "w-bot-ui.jpg", "alt": "the web UI simulating a drawing" }
+        {
+          "file": "w-bot-revolver-sprite.jpg",
+          "alt": "animation of the three-pen revolver: draw, lift the pen, turn the drum, lower the next colour",
+          "sprite": { "cols": 12, "rows": 9, "frames": 108, "fps": 10 }
+        },
+        { "file": "w-bot-ui.jpg", "alt": "the web UI drawing in three colours in the simulator" }
       ]
     },
     {
