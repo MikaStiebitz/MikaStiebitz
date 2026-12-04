@@ -32,6 +32,20 @@
         { "file": "w-bot-revolver.jpg", "alt": "3D model of the three-pen revolver" },
         { "file": "w-bot-ui.jpg", "alt": "the web UI simulating a drawing" }
       ]
+    },
+    {
+      "name": "Arctos",
+      "url": "https://arctosrobotics.com/",
+      "link": "arctosrobotics.com",
+      "branch": "build/arctos-arm",
+      "color": "yellow",
+      "state": "shipped",
+      "note": "merged into main · built from the open-source Arctos design",
+      "description": "A 6-axis robot arm I built myself from the open-source Arctos design: 3D-printed parts, my own wiring and a servo gripper.",
+      "images": [
+        { "file": "arctos-arm-full.jpg", "alt": "the finished Arctos robot arm, side view" },
+        { "file": "arctos-arm-gripper.jpg", "alt": "the arm from the front, with the servo gripper" }
+      ]
     }
   ],
   "more": {
