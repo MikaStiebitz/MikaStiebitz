@@ -14,7 +14,8 @@ The graph is cut into full-width SVG strips so each station can be its own link.
 | Featured projects: order, branch name, colour, text, `shipped` or `wip` | `featured` in `readme.config.json` |
 | A station that is not a GitHub repo (e.g. a hardware build): leave out `repo`, give `name` and `url` instead | `featured` in `readme.config.json` |
 | Project photos | JPEGs in `images/`, named in `featured[].images` |
-| A looping animation instead of a photo | A JPEG sprite sheet in `images/` (frames left to right, top to bottom) plus `"sprite": { "cols", "rows", "frames", "fps" }` on that image |
+| A looping animation instead of a photo | A JPEG sprite sheet in `images/` (frames left to right, top to bottom) plus `"sprite": { "cols", "rows", "frames", "fps" }` on that image. Optional `lead` and `hold` repeat the first and last frame so a short clip rests before it loops |
+| A logo next to the company name | `work.logo` in `readme.config.json` (a key of `LOGOS` in `render.mjs`) |
 | How many other repos show up, and which never do | `more` in `readme.config.json` |
 | The messages visitors can pick | `visitors.messages` in `readme.config.json` |
 | Icons, badges and links under the graph | `template.md` (never `README.md`, which gets overwritten) |

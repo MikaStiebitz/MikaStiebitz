@@ -180,11 +180,25 @@ ${reveal(ctx, nodeY + 80, text(TEXT, 204, esc(d.stats.join("   ·   ")), { size:
   };
 }
 
+// Logos for the day-job station, drawn on a 24x24 grid (Simple Icons, CC0; the marks belong to their owners).
+const LOGOS = {
+  zalando: {
+    color: "#FF6900",
+    path: "M5.27 24c-.88 0-1.36-.2-1.62-.36-.36-.21-1.02-.75-1.62-2.33A27.06 27.06 0 01.49 12c.02-3.66.59-6.76 1.54-9.3C2.63 1.1 3.29.56 3.65.35 3.91.21 4.39 0 5.27 0c.33 0 .72.03 1.18.1a26.1 26.1 0 018.7 3.3h.01a26.4 26.4 0 017.16 6.01c1.06 1.32 1.19 2.17 1.19 2.59 0 .42-.13 1.27-1.19 2.59a26.4 26.4 0 01-7.16 6h-.01a26.03 26.03 0 01-8.7 3.3c-.46.08-.85.11-1.18.11z",
+  },
+};
+
 export function work(d) {
   const lines = [[d.role, d.since ? `since ${d.since}` : null].filter(Boolean).join("  ·  "), d.what].filter(Boolean);
   const stackY = 100 + lines.length * 22 + 6;
   const h = stackY + 34;
   const nodeY = 58;
+  const mark = LOGOS[d.logo];
+  const size = 46;
+  // Right-aligned, level with the company name.
+  const logo = mark
+    ? `<g transform="translate(${RIGHT - size} ${nodeY - 36}) scale(${size / 24})"><title>${esc(d.group)}</title><path d="${mark.path}" fill="${mark.color}"/></g>`
+    : "";
   return {
     name: "work",
     h,
@@ -200,6 +214,7 @@ ${reveal(
   nodeY,
   `${text(TEXT, 34, "main  ·  day job", { size: 12.5, font: MONO, fill: C.main, weight: 700, extra: ' xml:space="preserve"' })}
 ${text(TEXT, 68, `${esc(d.company)}<tspan fill="${C.soft}" font-weight="600">  ·  ${esc(d.group)}</tspan>`, { size: 26, weight: 800, fill: C.text, extra: ' letter-spacing="-.5" xml:space="preserve"' })}
+${logo}
 ${lines.map((l, i) => text(TEXT, 98 + i * 22, esc(l), { size: 15.5, extra: ' xml:space="preserve"' })).join("\n")}
 ${text(TEXT, stackY, esc(d.stack.join("  ·  ")), { size: 13, font: MONO, fill: C.muted, extra: ' xml:space="preserve"' })}`,
 )}`,
@@ -244,10 +259,12 @@ ${text(TEXT, metaY, esc(meta.join("    ")), { size: 13, font: MONO, fill: C.mute
 // frame to frame. An animated GIF or WebP would stand still inside an <img> SVG in some browsers;
 // a discrete SMIL animation plays everywhere the rest of the graph does.
 function film(im, x, y, w, h, i) {
-  const { cols, frames, fps, sheetWidth, sheetHeight } = im.sprite;
-  const steps = Array.from({ length: frames }, (_, n) => `${-(n % cols) * im.width} ${-Math.floor(n / cols) * im.height}`);
+  const { cols, frames, fps, lead = 0, hold = 0, sheetWidth, sheetHeight } = im.sprite;
+  // `lead` and `hold` repeat the first and the last frame, so a short clip can rest before it loops.
+  const order = [...Array(lead).fill(0), ...Array.from({ length: frames }, (_, n) => n), ...Array(hold).fill(frames - 1)];
+  const steps = order.map((n) => `${-(n % cols) * im.width} ${-Math.floor(n / cols) * im.height}`);
   return `<g clip-path="url(#c${i})"><svg x="${f(x)}" y="${y}" width="${f(w)}" height="${h}" viewBox="0 0 ${im.width} ${im.height}" preserveAspectRatio="xMidYMid slice">
-<image href="data:${im.mime};base64,${im.base64}" width="${sheetWidth}" height="${sheetHeight}"><animateTransform attributeName="transform" type="translate" calcMode="discrete" values="${steps.join(";")}" dur="${f(frames / fps)}s" repeatCount="indefinite"/></image>
+<image href="data:${im.mime};base64,${im.base64}" width="${sheetWidth}" height="${sheetHeight}"><animateTransform attributeName="transform" type="translate" calcMode="discrete" values="${steps.join(";")}" dur="${f(order.length / fps)}s" repeatCount="indefinite"/></image>
 </svg></g>`;
 }
 

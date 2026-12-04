@@ -6,6 +6,7 @@
   "work": {
     "company": "Tradebyte",
     "group": "Zalando Group",
+    "logo": "zalando",
     "role": "Full-stack developer",
     "since": "",
     "what": "",
@@ -13,13 +14,25 @@
   },
   "featured": [
     {
-      "repo": "Git-Mastery",
-      "branch": "feature/git-mastery",
+      "repo": "Dev-Mastery",
+      "branch": "feature/dev-mastery",
       "color": "lime",
       "state": "shipped",
-      "note": "merged into main · live at gitmastery.me",
-      "description": "A browser game where you type real Git commands and watch the commit graph react.",
-      "images": [{ "file": "git-mastery.jpg", "alt": "the Git-Mastery home screen with a terminal and a commit graph" }]
+      "note": "merged into main · live at gitmastery.me and sqlmastery.app",
+      "description": "Learn Git and SQL by playing. Type real commands, watch the result. Two free games, right in your browser.",
+      "link": "gitmastery.me · sqlmastery.app",
+      "images": [
+        {
+          "file": "git-mastery-sprite.jpg",
+          "alt": "Git Mastery: typing git switch -c feature in the terminal and finishing the level",
+          "sprite": { "cols": 5, "rows": 2, "frames": 10, "fps": 4, "lead": 3, "hold": 12 }
+        },
+        {
+          "file": "sql-mastery-sprite.jpg",
+          "alt": "SQL Mastery: typing SELECT * FROM products; and getting the result table",
+          "sprite": { "cols": 5, "rows": 2, "frames": 10, "fps": 4, "lead": 3, "hold": 12 }
+        }
+      ]
     },
     {
       "repo": "W-BOT",
