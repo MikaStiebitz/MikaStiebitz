@@ -22,16 +22,8 @@
       "description": "Learn Git and SQL by playing. Type real commands, watch the result. Two free games, right in your browser.",
       "link": "gitmastery.me · sqlmastery.app",
       "images": [
-        {
-          "file": "git-mastery-sprite.jpg",
-          "alt": "Git Mastery: typing git switch -c feature in the terminal and finishing the level",
-          "sprite": { "cols": 5, "rows": 2, "frames": 10, "fps": 4, "lead": 3, "hold": 12 }
-        },
-        {
-          "file": "sql-mastery-sprite.jpg",
-          "alt": "SQL Mastery: typing SELECT * FROM products; and getting the result table",
-          "sprite": { "cols": 5, "rows": 2, "frames": 10, "fps": 4, "lead": 3, "hold": 12 }
-        }
+        { "file": "git-mastery-home.jpg", "alt": "Git Mastery start page: Master Git through play, with a terminal and a commit graph" },
+        { "file": "sql-mastery-home.jpg", "alt": "SQL Mastery start page: Learn SQL by playing, with a query and its result table" }
       ]
     },
     {
