@@ -215,7 +215,7 @@ export function project(p) {
   const desc = wrap(p.description, 88, 2);
   const metaY = 112 + desc.length * 22 + 8;
   const h = metaY + 26;
-  const meta = [`★ ${p.stars}`, p.forks ? `⑂ ${p.forks}` : null, p.language, p.link ? `${p.link} ↗` : null].filter(Boolean);
+  const meta = [p.stars != null ? `★ ${p.stars}` : null, p.forks ? `⑂ ${p.forks}` : null, p.language, p.link ? `${p.link} ↗` : null].filter(Boolean);
   return {
     name: p.slug,
     h,

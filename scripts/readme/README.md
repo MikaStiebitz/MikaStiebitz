@@ -12,6 +12,7 @@ The graph is cut into full-width SVG strips so each station can be its own link.
 | --- | --- |
 | Name, tagline, the Tradebyte station (`since` and `what` are optional lines) | `readme.config.json` |
 | Featured projects: order, branch name, colour, text, `shipped` or `wip` | `featured` in `readme.config.json` |
+| A station that is not a GitHub repo (e.g. a hardware build): leave out `repo`, give `name` and `url` instead | `featured` in `readme.config.json` |
 | Project photos | JPEGs in `images/`, named in `featured[].images` |
 | How many other repos show up, and which never do | `more` in `readme.config.json` |
 | The messages visitors can pick | `visitors.messages` in `readme.config.json` |

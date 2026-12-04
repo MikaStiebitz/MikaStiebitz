@@ -58,24 +58,26 @@ const byName = new Map(publicRepos.map((r) => [r.name.toLowerCase(), r]));
 
 const featured = [];
 for (const fc of config.featured) {
-  const repo = byName.get(fc.repo.toLowerCase());
-  if (!repo) {
+  // An entry without `repo` is a station that lives outside GitHub (e.g. a hardware build):
+  // it needs `name` and `url` and shows no star count.
+  const repo = fc.repo ? byName.get(fc.repo.toLowerCase()) : null;
+  if (fc.repo && !repo) {
     console.warn(`[readme] featured repo ${fc.repo} is not public (any more), skipping it`);
     continue;
   }
   featured.push({
-    slug: slug(repo.name),
-    name: repo.name,
-    url: repo.html_url,
+    slug: slug(repo?.name ?? fc.name),
+    name: repo?.name ?? fc.name,
+    url: repo?.html_url ?? fc.url,
     branch: fc.branch,
     color: fc.color,
     state: fc.state,
     note: fc.note,
-    description: fc.description ?? repo.description ?? "",
-    stars: repo.stargazers_count,
-    forks: repo.forks_count,
-    language: repo.language,
-    link: host(fc.link ?? repo.homepage),
+    description: fc.description ?? repo?.description ?? "",
+    stars: repo?.stargazers_count ?? null,
+    forks: repo?.forks_count ?? 0,
+    language: repo?.language ?? null,
+    link: host(fc.link ?? repo?.homepage),
     images: await Promise.all((fc.images ?? []).map(loadImage)),
   });
 }
