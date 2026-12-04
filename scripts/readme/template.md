@@ -14,4 +14,5 @@
 <a href="https://mikastiebitz.vercel.app/">portfolio ↗</a>&nbsp;&nbsp;
 <a href="https://github.com/{{login}}"><img src="https://komarev.com/ghpvc/?username={{login}}&style=flat-square&color=9455EF&label=profile+views" alt="Profile views" align="top"></a>
 <a href="https://wakatime.com/@{{wakatime_user}}"><img src="https://wakatime.com/badge/user/{{wakatime_user}}.svg?style=flat-square" alt="Total time coded (WakaTime)" align="top"></a>
+<a href="https://www.buymeacoffee.com/mika.stiebitz"><img src="https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" align="top"></a>
 </p>
