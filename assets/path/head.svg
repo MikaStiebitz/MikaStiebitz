@@ -10,8 +10,8 @@
 <line x1="44" y1="114" x2="44" y2="232" stroke="#9455EF" stroke-opacity=".18" stroke-width="10" stroke-linecap="round" stroke-dasharray="118" stroke-dashoffset="118"><animate attributeName="stroke-dashoffset" begin="0.3s" dur="0.227s" to="0" fill="freeze"/></line>
 <line x1="44" y1="114" x2="44" y2="232" stroke="#9455EF" stroke-width="3" stroke-dasharray="118" stroke-dashoffset="118"><animate attributeName="stroke-dashoffset" begin="0.3s" dur="0.227s" to="0" fill="freeze"/></line>
 <circle cx="44" cy="114" r="5" fill="#FFFFFF" filter="url(#glow)" opacity="0">
-  <animate attributeName="cy" values="114;114;232;232" keyTimes="0;0;0.042;1" begin="5.587s" dur="12.196s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.001;0.042;0.043;1" begin="5.587s" dur="12.196s" repeatCount="indefinite"/>
+  <animate attributeName="cy" values="114;114;232;232" keyTimes="0;0;0.052;1" begin="4.544s" dur="9.839s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0;0.001;0.052;0.053;1" begin="4.544s" dur="9.839s" repeatCount="indefinite"/>
 </circle>
 <circle cx="44" cy="114" r="9" fill="#9455EF" opacity="0"><animate attributeName="r" values="9;25.2" dur="1.8s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="1.8s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="44" cy="114" r="0" fill="#9455EF" stroke="#9455EF" stroke-width="3"><animate attributeName="r" begin="0.3s" dur=".35s" values="0;12.15;9" fill="freeze"/></circle>
 <g opacity="0"><animate attributeName="opacity" begin="0.35s" dur=".5s" to="1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="0.35s" dur=".5s" from="-10 0" to="0 0" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/>
@@ -21,6 +21,6 @@
 <text x="148" y="168" font-family="'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="16.5" fill="#B9B4D6">Full-stack developer building tools for developers and the AI agents next to them.</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" begin="0.504s" dur=".5s" to="1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="0.504s" dur=".5s" from="-10 0" to="0 0" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/>
-<text x="148" y="204" font-family="'JetBrains Mono','SFMono-Regular','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#7C7699" xml:space="preserve">15 public repos   ·   627 ★   ·   863 contributions in the last 30 days</text>
+<text x="148" y="204" font-family="'JetBrains Mono','SFMono-Regular','SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#7C7699" xml:space="preserve">15 public repos   ·   627 ★   ·   874 contributions in the last 30 days</text>
 </g>
 </svg>
