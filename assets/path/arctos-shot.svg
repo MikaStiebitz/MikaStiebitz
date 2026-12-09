@@ -8,13 +8,13 @@
 <line x1="44" y1="0" x2="44" y2="486" stroke="#9455EF" stroke-opacity=".18" stroke-width="10" stroke-linecap="round" stroke-dasharray="486" stroke-dashoffset="486"><animate attributeName="stroke-dashoffset" begin="2.892s" dur="0.935s" to="0" fill="freeze"/></line>
 <line x1="44" y1="0" x2="44" y2="486" stroke="#9455EF" stroke-width="3" stroke-dasharray="486" stroke-dashoffset="486"><animate attributeName="stroke-dashoffset" begin="2.892s" dur="0.935s" to="0" fill="freeze"/></line>
 <circle cx="44" cy="0" r="5" fill="#FFFFFF" filter="url(#glow)" opacity="0">
-  <animate attributeName="cy" values="0;0;486;486" keyTimes="0;0.497;0.676;1" begin="5.408s" dur="11.791s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.497;0.498;0.676;0.677;1" begin="5.408s" dur="11.791s" repeatCount="indefinite"/>
+  <animate attributeName="cy" values="0;0;486;486" keyTimes="0;0.492;0.67;1" begin="5.46s" dur="11.909s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.492;0.493;0.67;0.67;1" begin="5.46s" dur="11.909s" repeatCount="indefinite"/>
 </circle>
 <path d="M100 0V410C100 440 44 432 44 462" pathLength="1" stroke="#FDC94B" stroke-width="3" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" begin="2.892s" dur="0.888s" to="0" fill="freeze"/></path>
 <circle r="4.5" fill="#FDC94B" filter="url(#glow)" opacity="0">
-  <animateMotion path="M100 0V410C100 440 44 432 44 462" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.497;0.667;1" begin="5.408s" dur="11.791s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.497;0.498;0.667;0.668;1" begin="5.408s" dur="11.791s" repeatCount="indefinite"/>
+  <animateMotion path="M100 0V410C100 440 44 432 44 462" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.492;0.661;1" begin="5.46s" dur="11.909s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.492;0.493;0.661;0.661;1" begin="5.46s" dur="11.909s" repeatCount="indefinite"/>
 </circle>
 <circle cx="44" cy="462" r="0" fill="#9455EF" stroke="#9455EF" stroke-width="3"><animate attributeName="r" begin="3.781s" dur=".35s" values="0;8.100000000000001;6" fill="freeze"/></circle>
 <g opacity="0"><animate attributeName="opacity" begin="2.988s" dur=".5s" to="1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="2.988s" dur=".5s" from="-10 0" to="0 0" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/>
