@@ -21,14 +21,14 @@
     "products": [
       {
         "name": "RecordLab",
-        "kind": "web app",
+        "kind": "web app · iOS + Android soon",
         "url": "https://recordlab.app/",
         "image": "studio-recordlab.jpg",
         "line": "Snap a record and get the exact pressing and its value."
       },
       {
         "name": "GymArc",
-        "kind": "iPhone app, soon",
+        "kind": "web app · iOS + Android soon",
         "url": "https://gym-arc.app/",
         "image": "studio-gymarc.jpg",
         "line": "Strength training and nutrition in one app."
