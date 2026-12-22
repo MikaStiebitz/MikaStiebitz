@@ -12,58 +12,122 @@
     "what": "",
     "stack": ["TypeScript", "React", "Next.js", "Python", "PHP"]
   },
+  "studio": {
+    "branch": "studio/mikkon",
+    "color": "lime",
+    "title": "Mikkon Studios",
+    "line": "My side business: our own apps and web tools, plus software for clients.",
+    "url": "https://showcase.mikkonstudios.workers.dev/",
+    "products": [
+      {
+        "name": "RecordLab",
+        "kind": "web app",
+        "url": "https://recordlab.app/",
+        "image": "studio-recordlab.jpg",
+        "line": "Snap a record and get the exact pressing and its value."
+      },
+      {
+        "name": "GymArc",
+        "kind": "iPhone app, soon",
+        "url": "https://gym-arc.app/",
+        "image": "studio-gymarc.jpg",
+        "line": "Strength training and nutrition in one app."
+      },
+      {
+        "name": "HandSmash",
+        "kind": "browser games",
+        "url": "https://handsmash.app/",
+        "image": "studio-handsmash.jpg",
+        "line": "Arcade games you play with your bare hand."
+      },
+      {
+        "name": "Benno",
+        "kind": "desktop app",
+        "url": "https://benno-website.mikkonstudios.workers.dev/",
+        "image": "studio-benno.jpg",
+        "line": "One workbench for you and your coding agent."
+      },
+      {
+        "name": "PosterProof",
+        "kind": "web app",
+        "url": "https://poster-proof-web.mikkonstudios.workers.dev/",
+        "image": "studio-posterproof.jpg",
+        "line": "Text and photos become a print-ready poster."
+      },
+      {
+        "name": "LiftEdit",
+        "kind": "web app, closed beta",
+        "url": "https://liftedit-web.mikkonstudios.workers.dev/",
+        "image": "studio-liftedit.jpg",
+        "line": "Gym clips in, edits out, cut to the beat."
+      }
+    ]
+  },
   "featured": [
     {
       "repo": "Dev-Mastery",
       "branch": "feature/dev-mastery",
       "color": "lime",
       "state": "shipped",
-      "note": "merged into main · live at gitmastery.me and sqlmastery.app",
+      "note": "merged into main \u00b7 live at gitmastery.me and sqlmastery.app",
       "description": "Learn Git and SQL by playing. Type real commands, watch the result. Two free games, right in your browser.",
-      "link": "gitmastery.me · sqlmastery.app",
-      "images": [
-        { "file": "git-mastery-home.jpg", "alt": "Git Mastery start page: Master Git through play, with a terminal and a commit graph" },
-        { "file": "sql-mastery-home.jpg", "alt": "SQL Mastery start page: Learn SQL by playing, with a query and its result table" }
-      ]
-    },
-    {
-      "repo": "W-BOT",
-      "branch": "feature/w-bot",
-      "color": "cyan",
-      "state": "wip",
-      "note": "branch still open · work in progress",
-      "description": "A whiteboard V-plotter that changes its own pen colour: two motors, three pens, driven from a web UI or by an AI over MCP.",
+      "link": "gitmastery.me \u00b7 sqlmastery.app",
       "images": [
         {
-          "file": "w-bot-revolver-sprite.jpg",
-          "alt": "animation of the three-pen revolver: draw, lift the pen, turn the drum, lower the next colour",
-          "sprite": { "cols": 12, "rows": 9, "frames": 108, "fps": 10 }
+          "file": "git-mastery-home.jpg",
+          "alt": "Git Mastery start page: Master Git through play, with a terminal and a commit graph"
         },
-        { "file": "w-bot-ui.jpg", "alt": "the web UI drawing in three colours in the simulator" }
-      ]
-    },
-    {
-      "name": "Arctos",
-      "url": "https://arctosrobotics.com/",
-      "link": "arctosrobotics.com",
-      "branch": "build/arctos-arm",
-      "color": "yellow",
-      "state": "shipped",
-      "note": "merged into main · built from the open-source Arctos design",
-      "description": "A 6-axis robot arm I built myself from the open-source Arctos design: 3D-printed parts, my own wiring and a servo gripper.",
-      "images": [
-        { "file": "arctos-arm-full.jpg", "alt": "the finished Arctos robot arm, side view" },
-        { "file": "arctos-arm-gripper.jpg", "alt": "the arm from the front, with the servo gripper" }
+        {
+          "file": "sql-mastery-home.jpg",
+          "alt": "SQL Mastery start page: Learn SQL by playing, with a query and its result table"
+        }
       ]
     }
   ],
+  "bench": {
+    "branch": "build/hardware",
+    "color": "cyan",
+    "title": "Off the keyboard",
+    "items": [
+      {
+        "repo": "W-BOT",
+        "state": "wip",
+        "tag": "work in progress",
+        "line": "A whiteboard plotter that changes its own pen colour, driven from a web UI or by an AI over MCP.",
+        "images": [
+          {
+            "file": "w-bot-revolver-sprite.jpg",
+            "alt": "animation of the three-pen revolver: draw, lift the pen, turn the drum, lower the next colour",
+            "sprite": { "cols": 12, "rows": 9, "frames": 108, "fps": 10 }
+          }
+        ]
+      },
+      {
+        "name": "Arctos",
+        "url": "https://arctosrobotics.com/",
+        "state": "shipped",
+        "tag": "arctosrobotics.com",
+        "line": "A 6-axis robot arm I built from the open-source Arctos design: printed parts, my own wiring, a servo gripper.",
+        "images": [
+          {
+            "file": "arctos-arm-full.jpg",
+            "alt": "the finished Arctos robot arm, side view"
+          },
+          {
+            "file": "arctos-arm-gripper.jpg",
+            "alt": "the arm from the front, with the servo gripper"
+          }
+        ]
+      }
+    ]
+  },
   "more": {
-    "max": 4,
+    "max": 3,
     "activeWithinDays": 365,
     "exclude": ["MikaStiebitz"]
   },
   "visitors": {
-    "show": 5,
+    "show": 3,
     "messages": ["hello world", "nice work", "git gud"]
   }
 }

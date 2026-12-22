@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { collect } from "./fetch.mjs";
-import { head, work, project, shots, moreHeader, moreRow, visitors, tail, layout, esc } from "./render.mjs";
+import { head, work, station, cards, bench, project, shots, moreHeader, moreRow, visitors, tail, layout, esc, W } from "./render.mjs";
 import { readVisitors, issueUrl } from "./visitors.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -88,7 +88,35 @@ for (const fc of config.featured) {
   });
 }
 
-const skip = new Set([...featured.map((p) => p.name), ...(config.more.exclude ?? [])].map((n) => n.toLowerCase()));
+// Mikkon Studios: small preview cards, so new products don't make the page much longer.
+const studio = config.studio;
+const products = await Promise.all(
+  (studio?.products ?? []).map(async (p) => ({ ...p, image: await loadImage({ file: p.image, alt: p.name }) })),
+);
+const per = products.length > 4 ? 3 : 4; // fixed columns, so the cards stay small
+const studioStrips = [];
+if (products.length) {
+  studioStrips.push(station({ slug: "studio", ...studio }));
+  for (let i = 0; i < products.length; i += per)
+    studioStrips.push(...cards({ slug: `studio-${i / per}`, items: products.slice(i, i + per), per, color: studio.color, last: i + per >= products.length }));
+}
+
+// Hardware builds, side by side in one row.
+const builds = [];
+for (const b of config.bench?.items ?? []) {
+  const repo = b.repo ? byName.get(b.repo.toLowerCase()) : null;
+  if (b.repo && !repo) {
+    console.warn(`[readme] bench repo ${b.repo} is not public (any more), skipping it`);
+    continue;
+  }
+  const name = repo?.name ?? b.name;
+  builds.push({ ...b, name, slug: slug(name), url: repo?.html_url ?? b.url, images: await Promise.all(b.images.map(loadImage)) });
+}
+const benchStrips = builds.length
+  ? [station({ slug: "bench", ...config.bench }), ...bench({ items: builds, color: config.bench.color })]
+  : [];
+
+const skip = new Set([...featured.map((p) => p.name), ...builds.map((b) => b.name), ...(config.more.exclude ?? [])].map((n) => n.toLowerCase()));
 const more = publicRepos
   .filter((r) => !skip.has(r.name.toLowerCase()))
   .filter((r) => now - new Date(r.pushed_at).getTime() < config.more.activeWithinDays * 864e5)
@@ -116,7 +144,9 @@ const repoUrl = `https://github.com/${config.login}/${config.login}`;
 const strips = layout([
   head({ displayName: config.displayName, tagline: config.tagline, stats }),
   work(config.work),
+  ...studioStrips,
   ...featured.flatMap((p) => (p.images.length ? [project(p), shots(p)] : [project(p)])),
+  ...benchStrips,
   ...(more.length ? [moreHeader(), ...more.map(moreRow)] : []),
   visitors({
     href: issueUrl(repoUrl, config.visitors.messages[0]),
@@ -140,7 +170,9 @@ for (const s of strips) await writeFile(join(OUT, `${s.name}.svg`), s.svg);
 const stripHtml = strips
   .map((s) => {
     const v = createHash("sha1").update(s.svg).digest("hex").slice(0, 8);
-    const img = `<img src="assets/path/${s.name}.svg?v=${v}" width="100%" align="top" alt="${esc(s.alt ?? "")}">`;
+    // Columns of one row add up to at most 100 %, so they never wrap.
+    const width = s.w == null ? "100" : String(Math.floor((s.w / W) * 1e6) / 1e4);
+    const img = `<img src="assets/path/${s.name}.svg?v=${v}" width="${width}%" align="top" alt="${esc(s.alt ?? "")}">`;
     return s.href ? `<a href="${esc(s.href)}">${img}</a>` : img;
   })
   .join("");

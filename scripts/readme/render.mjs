@@ -135,8 +135,10 @@ function frame(ctx, h) {
   return `<rect width="${W}" height="${h}" fill="${C.bg}"/><path d="M.5 0V${h}M${W - 0.5} 0V${h}" stroke="${C.border}"/>`;
 }
 
-function svg(ctx, h, body, defs = "") {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" fill="none" role="img">
+// `x` and `w` cut a column out of the strip, so two or more links can sit side by side in one row.
+// Everything is still drawn in page coordinates; the viewBox does the cropping.
+function svg(ctx, h, body, defs = "", x = 0, w = W) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${f(w)}" height="${h}" viewBox="${f(x)} 0 ${f(w)} ${h}" fill="none" role="img">
 <defs>
 <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 ${defs}
@@ -258,12 +260,12 @@ ${text(TEXT, metaY, esc(meta.join("    ")), { size: 13, font: MONO, fill: C.mute
 // A sprite sheet played as a loop: the sheet sits in a viewport one frame large and jumps from
 // frame to frame. An animated GIF or WebP would stand still inside an <img> SVG in some browsers;
 // a discrete SMIL animation plays everywhere the rest of the graph does.
-function film(im, x, y, w, h, i) {
+function film(im, x, y, w, h, clipId) {
   const { cols, frames, fps, lead = 0, hold = 0, sheetWidth, sheetHeight } = im.sprite;
   // `lead` and `hold` repeat the first and the last frame, so a short clip can rest before it loops.
   const order = [...Array(lead).fill(0), ...Array.from({ length: frames }, (_, n) => n), ...Array(hold).fill(frames - 1)];
   const steps = order.map((n) => `${-(n % cols) * im.width} ${-Math.floor(n / cols) * im.height}`);
-  return `<g clip-path="url(#c${i})"><svg x="${f(x)}" y="${y}" width="${f(w)}" height="${h}" viewBox="0 0 ${im.width} ${im.height}" preserveAspectRatio="xMidYMid slice">
+  return `<g clip-path="url(#${clipId})"><svg x="${f(x)}" y="${y}" width="${f(w)}" height="${h}" viewBox="0 0 ${im.width} ${im.height}" preserveAspectRatio="xMidYMid slice">
 <image href="data:${im.mime};base64,${im.base64}" width="${sheetWidth}" height="${sheetHeight}"><animateTransform attributeName="transform" type="translate" calcMode="discrete" values="${steps.join(";")}" dur="${f(order.length / fps)}s" repeatCount="indefinite"/></image>
 </svg></g>`;
 }
@@ -300,7 +302,7 @@ ${reveal(
   p.images
     .map((im, i) => {
       const x = TEXT + i * (iw + gap);
-      return `${im.sprite ? film(im, x, top, iw, ih, i) : `<image href="data:${im.mime};base64,${im.base64}" x="${f(x)}" y="${top}" width="${f(iw)}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i})"/>`}
+      return `${im.sprite ? film(im, x, top, iw, ih, `c${i}`) : `<image href="data:${im.mime};base64,${im.base64}" x="${f(x)}" y="${top}" width="${f(iw)}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${i})"/>`}
 <rect x="${f(x + 0.5)}" y="${top + 0.5}" width="${f(iw - 1)}" height="${ih - 1}" rx="12" stroke="${color}" stroke-opacity=".4"/>`;
     })
     .join("\n"),
@@ -309,6 +311,144 @@ ${reveal(ctx, endY, text(TEXT, endY + 4, esc(p.note), { size: 12.5, font: MONO, 
         p.images.map((_, i) => `<clipPath id="c${i}"><rect x="${f(TEXT + i * (iw + gap))}" y="${top}" width="${f(iw)}" height="${ih}" rx="12"/></clipPath>`).join("\n"),
       ),
   };
+}
+
+const image = (im, x, y, w, h, clipId, align = "xMidYMid") =>
+  `<image href="data:${im.mime};base64,${im.base64}" x="${f(x)}" y="${y}" width="${f(w)}" height="${h}" preserveAspectRatio="${align} slice" clip-path="url(#${clipId})"/>`;
+const clipRect = (id, x, y, w, h, rx = 10) => `<clipPath id="${id}"><rect x="${f(x)}" y="${y}" width="${f(w)}" height="${h}" rx="${rx}"/></clipPath>`;
+const outline = (x, y, w, h, color, rx = 10) =>
+  `<rect x="${f(x + 0.5)}" y="${y + 0.5}" width="${f(w - 1)}" height="${h - 1}" rx="${rx}" stroke="${color}" stroke-opacity=".4"/>`;
+
+// The head of a station that holds several things: branch name, title and one line.
+export function station({ slug, branch: name, color: c, title, line, link, url }) {
+  const color = C[c] ?? C.lime;
+  const h = line ? 132 : 108;
+  return {
+    name: slug,
+    h,
+    href: url,
+    alt: `${title}${line ? `: ${line}` : ""}`,
+    draw: (ctx) =>
+      svg(
+        ctx,
+        h,
+        `${mainRail(ctx, 0, h)}
+${branch(ctx, fork(h), color, 8, h)}
+${node(ctx, LANE, 70, color, { pulse: true })}
+${reveal(
+  ctx,
+  60,
+  `${pill(TEXT, 22, name, color)}
+${text(TEXT - 1, 82, esc(title), { size: 26, weight: 800, fill: C.text, extra: ' letter-spacing="-.6"' })}
+${link ? text(RIGHT, 80, esc(`${link} ↗`), { size: 13, font: MONO, fill: C.muted, anchor: "end" }) : ""}
+${line ? text(TEXT, 110, esc(line), { size: 14.5 }) : ""}`,
+)}`,
+      ),
+  };
+}
+
+// Splits the content area into `count` equal columns and says where each slice of the strip is cut.
+function columns(count, gap) {
+  const cw = (RIGHT - TEXT - gap * (count - 1)) / count;
+  return Array.from({ length: count }, (_, i) => {
+    const x = TEXT + i * (cw + gap);
+    const from = i === 0 ? 0 : x - gap / 2;
+    const to = i === count - 1 ? W : x + cw + gap / 2;
+    return { x, cw, from, to };
+  });
+}
+
+// What every row of columns shares: the branch runs down the left edge and, in the last row, merges back.
+function lane(ctx, h, color, mergeAt) {
+  if (mergeAt == null) return `${mainRail(ctx, 0, h)}\n${branch(ctx, `M${LANE} 0V${h}`, color, 0, h)}`;
+  const d = `M${LANE} 0V${mergeAt - 52}C${LANE} ${mergeAt - 22} ${MAIN} ${mergeAt - 30} ${MAIN} ${mergeAt}`;
+  return `${mainRail(ctx, 0, h)}\n${branch(ctx, d, color, 0, mergeAt)}\n${node(ctx, MAIN, mergeAt, C.main, { r: 6 })}`;
+}
+
+// A row of small preview cards, one link each. `per` keeps a short last row the same size as the rest.
+export function cards({ slug, items, per, color: c, last }) {
+  const color = C[c] ?? C.lime;
+  const cols = columns(per, 14);
+  const ih = Math.round((cols[0].cw * 9) / 16);
+  const wrapped = items.map((it) => wrap(it.line, Math.floor(cols[0].cw / 6.4), 3));
+  const textH = 44 + Math.max(...wrapped.map((l) => l.length)) * 17;
+  const h = ih + textH + (last ? 26 : 14);
+  return items.map((it, i) => {
+    const { x, cw, from } = cols[i];
+    const to = i === items.length - 1 ? W : cols[i].to;
+    const id = `${slug}-${i}`;
+    return {
+      name: id,
+      h,
+      x: from,
+      w: to - from,
+      href: it.url,
+      alt: `${it.name} (${it.kind}): ${it.line}`,
+      draw: (ctx) =>
+        svg(
+          ctx,
+          h,
+          `${i === 0 ? lane(ctx, h, color, last ? h - 14 : null) : ""}
+${reveal(
+  ctx,
+  20,
+  `${image(it.image, x, 4, cw, ih, id)}
+${outline(x, 4, cw, ih, color)}
+${text(x, ih + 27, esc(it.name), { size: 16, weight: 800, fill: C.text })}
+${text(x, ih + 43, esc(it.kind), { size: 11, font: MONO, fill: color })}
+${wrapped[i].map((l, n) => text(x, ih + 62 + n * 17, esc(l), { size: 12.5, fill: C.muted })).join("\n")}`,
+)}`,
+          clipRect(id, x, 4, cw, ih),
+          from,
+          to - from,
+        ),
+    };
+  });
+}
+
+// Hardware builds side by side: a photo (or a short film) per column, two photos share a column.
+export function bench({ items, color: c }) {
+  const color = C[c] ?? C.cyan;
+  const cols = columns(items.length, 14);
+  const ih = 184;
+  const top = 4;
+  const wrapped = items.map((it) => wrap(it.line, Math.floor(cols[0].cw / 6.6), 3));
+  const textH = 46 + Math.max(...wrapped.map((l) => l.length)) * 18;
+  const h = top + ih + textH + 26;
+  return items.map((it, i) => {
+    const { x, cw, from, to } = cols[i];
+    const gap = 6;
+    const n = it.images.length;
+    const iw = (cw - gap * (n - 1)) / n;
+    const at = it.images.map((im, k) => ({ im, x: x + k * (iw + gap), id: `b${i}-${k}` }));
+    return {
+      name: `bench-${it.slug}`,
+      h,
+      x: from,
+      w: to - from,
+      href: it.url,
+      alt: `${it.name}: ${it.line} ${it.images.map((im) => im.alt).join("; ")}`,
+      draw: (ctx) =>
+        svg(
+          ctx,
+          h,
+          `${i === 0 ? lane(ctx, h, color, h - 14) : ""}
+${reveal(
+  ctx,
+  20,
+  `${at
+    .map(({ im, x: ix, id }) => `${im.sprite ? film(im, ix, top, iw, ih, id) : image(im, ix, top, iw, ih, id, "xMidYMax")}\n${outline(ix, top, iw, ih, color)}`)
+    .join("\n")}
+${text(x, top + ih + 27, esc(it.name), { size: 19, weight: 800, fill: C.text })}
+${text(x + cw, top + ih + 26, esc(it.tag), { size: 11.5, font: MONO, fill: it.state === "shipped" ? C.muted : color, anchor: "end" })}
+${wrapped[i].map((l, k) => text(x, top + ih + 50 + k * 18, esc(l), { size: 13, fill: C.muted })).join("\n")}`,
+)}`,
+          at.map(({ x: ix, id }) => clipRect(id, ix, top, iw, ih)).join("\n"),
+          from,
+          to - from,
+        ),
+    };
+  });
 }
 
 export function moreHeader() {
@@ -423,7 +563,8 @@ export function layout(strips) {
   let y = 0;
   const placed = strips.map((s) => {
     const at = { ...s, y0: y };
-    y += s.h;
+    // A column only moves the page down once it reaches the right edge.
+    if (s.w == null || s.x + s.w >= W - 0.5) y += s.h;
     return at;
   });
   const first = placed[0];
